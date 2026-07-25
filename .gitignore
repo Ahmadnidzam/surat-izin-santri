@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+
+# generated test PDFs
+Surat-Izin-*.pdf
+
+# non-app / lokal (tidak ikut deploy)
+docs/
+*.pdf
+cek*.png
+.claude/
+.vscode/

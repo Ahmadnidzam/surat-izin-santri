@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generator Surat Izin Santri — PP M. Thoha Al-Fasyni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <span class="app-mark" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path>
+          <path d="M14 3v5h5"></path>
+          <path d="m9 15 2 2 4-4"></path>
+        </svg>
+      </span>
+      <div>
+        <h1 class="app-title">Generator Surat Izin Santri</h1>
+        <p class="app-sub">Pondok Pesantren M. Thoha Al-Fasyni</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- LANDING -->
+  <section class="landing" id="landing">
+    <div class="landing__inner">
+      <span class="badge">Tanpa ribet · Langsung jadi PDF</span>
+      <h2 class="landing__title">Buat <span class="grad">Surat Izin</span> Santri<br>dalam Hitungan Menit</h2>
+      <p class="landing__sub">Isi form singkat, unduh PDF surat resmi, tinggal minta tanda tangan pembina. Sakit, lomba, atau kegiatan — semua bisa dibuat sendiri.</p>
+      <button type="button" class="btn btn--primary btn--lg" id="btn-start">Mulai Buat Surat</button>
+      <ol class="steps">
+        <li><span class="steps__n">1</span><div><strong>Isi data</strong><small>Nama, kelas, tanggal, alasan</small></div></li>
+        <li><span class="steps__n">2</span><div><strong>Download PDF</strong><small>Surat resmi otomatis rapi</small></div></li>
+        <li><span class="steps__n">3</span><div><strong>Minta tanda tangan</strong><small>Pembina tinggal teken</small></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <main class="layout" id="app" hidden>
+    <button type="button" class="btn-back" id="btn-back" aria-label="Kembali ke beranda">← Beranda</button>
+    <!-- FORM -->
+    <section class="panel form-panel" aria-label="Formulir surat izin">
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="nama">Nama santri <span class="req">*</span></label>
+          <input type="text" id="nama" autocomplete="name" placeholder="mis. Ahmad Fauzi">
+        </div>
+        <div class="field">
+          <label for="kelas">Kelas <span class="req">*</span></label>
+          <input type="text" id="kelas" placeholder="mis. X IPA">
+        </div>
+        <div class="field">
+          <label for="asalSekolah">Asal sekolah <span class="req">*</span></label>
+          <input type="text" id="asalSekolah" placeholder="mis. MA Al-Fasyni">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="lamaHari">Lama izin (hari) <span class="req">*</span></label>
+            <input type="number" id="lamaHari" min="1" max="31" inputmode="numeric" placeholder="3">
+            <small class="helper">Otomatis jadi mis. "3 (tiga) hari".</small>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="tglMulai">Tanggal mulai <span class="req">*</span></label>
+            <input type="date" id="tglMulai">
+          </div>
+          <div class="field">
+            <label for="tglSelesai">Tanggal selesai <span class="req">*</span></label>
+            <input type="date" id="tglSelesai">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="kategori">Kategori alasan</label>
+          <select id="kategori">
+            <option value="">— pilih untuk isi otomatis —</option>
+            <option value="sakit">Sakit</option>
+            <option value="lomba">Lomba</option>
+            <option value="kegiatan">Kegiatan</option>
+            <option value="keluarga">Keperluan keluarga</option>
+            <option value="lainnya">Lainnya (tulis sendiri)</option>
+          </select>
+          <small class="helper">Mengisi kalimat awal alasan; tetap bisa diedit.</small>
+        </div>
+
+        <div class="field">
+          <label for="detailAlasan">Detail alasan <span class="req">*</span></label>
+          <textarea id="detailAlasan" rows="3" placeholder="mis. akan mengikuti kegiatan Training Center di Cisarua, Bogor"></textarea>
+          <small class="helper">Kalimat di surat: "Dikarenakan yang bersangkutan <em>[detail ini]</em>."</small>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="tempatSurat">Tempat surat <span class="req">*</span></label>
+            <input type="text" id="tempatSurat" placeholder="Bogor">
+          </div>
+          <div class="field">
+            <label for="tglSurat">Tanggal surat <span class="req">*</span></label>
+            <input type="date" id="tglSurat">
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- PREVIEW (PDF asli — WYSIWYG) -->
+    <section class="preview-panel" aria-label="Pratinjau surat">
+      <iframe id="pdf-frame" class="pdf-frame" title="Pratinjau PDF surat"></iframe>
+    </section>
+  </main>
+
+  <!-- ACTION BAR -->
+  <div class="action-bar" id="action-bar" hidden>
+    <button type="button" class="btn btn--primary" id="btn-download">
+      <span class="btn__spinner" aria-hidden="true"></span>
+      <span class="btn__label">Download PDF</span>
+    </button>
+  </div>
+
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="assets/kop-data.js"></script>
+  <script src="src/surat.js"></script>
+  <script src="src/pdf.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
