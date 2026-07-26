@@ -63,7 +63,3 @@ test('buildModel: input kosong -> field aman', () => {
   assert.equal(m.rentangTanggal, '');
 });
 
-test('KATEGORI: prefill', () => {
-  assert.equal(S.KATEGORI.sakit, 'sedang sakit dan memerlukan istirahat');
-  assert.equal(S.KATEGORI.lainnya, '');
-});

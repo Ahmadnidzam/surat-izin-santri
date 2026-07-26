@@ -20,9 +20,9 @@
     opts = opts || {};
     var doc = new (jsPDFCtor())({ unit: 'pt', format: 'letter', orientation: 'portrait' });
 
-    // ============ KOP (gambar letterhead asli) ============
+    // ============ KOP (gambar letterhead asli, logo penuh) ============
     if (opts.kop) {
-      try { doc.addImage(opts.kop, 'JPEG', 0, 40, 612, 87); } catch (e) {}
+      try { doc.addImage(opts.kop, 'JPEG', 0, 26, 612, 110); } catch (e) {}
     }
 
     // ============ JUDUL ============

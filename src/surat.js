@@ -49,14 +49,6 @@
     return formatTanggalID(isoMulai) + ' s/d ' + formatTanggalID(isoSelesai);
   }
 
-  var KATEGORI = {
-    sakit: 'sedang sakit dan memerlukan istirahat',
-    lomba: 'akan mengikuti perlombaan ',
-    kegiatan: 'akan mengikuti kegiatan ',
-    keluarga: 'ada keperluan keluarga',
-    lainnya: ''
-  };
-
   function trim(v) { return (v == null ? '' : String(v)).trim(); }
 
   // form: {nama,kelas,asalSekolah,lamaHari,tglMulai,tglSelesai,detailAlasan,tempatSurat,tglSurat}
@@ -81,7 +73,6 @@
     formatTanggalID: formatTanggalID,
     formatRentang: formatRentang,
     BULAN: BULAN,
-    KATEGORI: KATEGORI,
     buildModel: buildModel
   };
 });

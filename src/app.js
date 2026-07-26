@@ -4,9 +4,8 @@
   function $(id) { return document.getElementById(id); }
 
   var FIELDS = ['nama', 'kelas', 'asalSekolah', 'lamaHari', 'tglMulai',
-    'tglSelesai', 'kategori', 'detailAlasan', 'tempatSurat', 'tglSurat'];
-  var REQUIRED = ['nama', 'kelas', 'asalSekolah', 'lamaHari', 'tglMulai',
     'tglSelesai', 'detailAlasan', 'tempatSurat', 'tglSurat'];
+  var REQUIRED = FIELDS; // semua field wajib
 
   var lastUrl = null;
   var timer = null;
@@ -44,14 +43,6 @@
   function schedulePreview() {
     clearTimeout(timer);
     timer = setTimeout(updatePreview, 300); // debounce ketikan
-  }
-
-  function onKategori() {
-    $('detailAlasan').value = S.KATEGORI[$('kategori').value] || '';
-    updatePreview();
-    var el = $('detailAlasan');
-    el.focus();
-    try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {}
   }
 
   function today() {
@@ -104,9 +95,7 @@
   function init() {
     setDefaults();
     FIELDS.forEach(function (id) {
-      var el = $(id);
-      if (id === 'kategori') { el.addEventListener('change', onKategori); }
-      else { el.addEventListener('input', schedulePreview); }
+      $(id).addEventListener('input', schedulePreview);
     });
     $('btn-start').addEventListener('click', enterApp);
     $('btn-back').addEventListener('click', backHome);
