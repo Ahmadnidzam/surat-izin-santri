@@ -89,6 +89,10 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--p
   border: 1px solid var(--border); border-radius: var(--r-lg);
   box-shadow: var(--sh-md); background: #fff; display: block;
 }
+.preview-note { font-size: 12.5px; color: var(--text-muted); margin: 10px 2px 0; line-height: 1.5; }
+.linklike { background: none; border: none; padding: 0; font: inherit; color: var(--primary); font-weight: 600; text-decoration: underline; cursor: pointer; }
+.linklike:hover { color: var(--primary-hover); }
+#date-error { margin: -6px 2px 0; }
 
 /* ===== Action bar + button ===== */
 .action-bar {

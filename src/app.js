@@ -16,9 +16,31 @@
     return f;
   }
 
+  function markInvalid(id, bad) {
+    var el = $(id);
+    var field = el && el.closest ? el.closest('.field') : null;
+    if (field) { field.classList.toggle('field--invalid', !!bad); }
+  }
+
   function validate() {
     var f = readForm();
-    var ok = REQUIRED.every(function (k) { return String(f[k]).trim() !== ''; });
+    var ok = true;
+    REQUIRED.forEach(function (k) {
+      var empty = String(f[k]).trim() === '';
+      var bad = empty;
+      if (k === 'lamaHari' && !empty) {
+        var n = Number(f.lamaHari);
+        bad = !(Number.isInteger(n) && n >= 1 && n <= 31);
+      }
+      if (bad) { ok = false; }
+      // tandai merah hanya kalau terisi tapi salah (jangan merah saat masih kosong)
+      markInvalid(k, bad && !empty);
+    });
+    // tanggal selesai tidak boleh sebelum tanggal mulai
+    var dateBad = !!(f.tglMulai && f.tglSelesai && f.tglSelesai < f.tglMulai);
+    if (dateBad) { ok = false; }
+    markInvalid('tglSelesai', dateBad);
+    $('date-error').hidden = !dateBad;
     $('btn-download').disabled = !ok;
     return ok;
   }
@@ -67,14 +89,24 @@
     var btn = $('btn-download');
     btn.classList.add('is-loading');
     btn.disabled = true;
-    try {
-      buildDoc().save('Surat-Izin-' + safeName($('nama').value) + '.pdf');
-    } catch (e) {
-      if (window.console) console.error(e);
-      alert('Gagal membuat PDF. Coba lagi.');
-    }
-    btn.classList.remove('is-loading');
-    validate();
+    // defer agar spinner sempat ter-render sebelum kerja sinkron jsPDF
+    requestAnimationFrame(function () {
+      setTimeout(function () {
+        try {
+          buildDoc().save('Surat-Izin-' + safeName($('nama').value) + '.pdf');
+        } catch (e) {
+          if (window.console) console.error(e);
+          alert('Gagal membuat PDF. Coba lagi.');
+        }
+        btn.classList.remove('is-loading');
+        validate();
+      }, 0);
+    });
+  }
+
+  function openInNewTab() {
+    if (!lastUrl) { updatePreview(); }
+    if (lastUrl) { window.open(lastUrl, '_blank'); }
   }
 
   function enterApp() {
@@ -83,13 +115,16 @@
     $('action-bar').hidden = false;
     window.scrollTo(0, 0);
     updatePreview();
+    try { $('nama').focus(); } catch (e) {}
   }
 
   function backHome() {
     $('landing').hidden = false;
     $('app').hidden = true;
     $('action-bar').hidden = true;
+    if (lastUrl) { URL.revokeObjectURL(lastUrl); lastUrl = null; $('pdf-frame').removeAttribute('src'); }
     window.scrollTo(0, 0);
+    try { $('btn-start').focus(); } catch (e) {}
   }
 
   function init() {
@@ -100,6 +135,7 @@
     $('btn-start').addEventListener('click', enterApp);
     $('btn-back').addEventListener('click', backHome);
     $('btn-download').addEventListener('click', download);
+    $('btn-open').addEventListener('click', openInNewTab);
   }
 
   document.addEventListener('DOMContentLoaded', init);

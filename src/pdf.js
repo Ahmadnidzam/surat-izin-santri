@@ -5,7 +5,7 @@
   'use strict';
 
   // Geometri dari template asli (pt)
-  var PW = 612, ML = 85, CW = 445;     // page width, margin kiri, lebar konten (kanan=530)
+  var PW = 612, PH = 792, ML = 85, CW = 445; // page size, margin kiri, lebar konten (kanan=530)
   var CENTER = 307.5;                   // tengah area konten (85..530)
   var LG = 20.7;                        // jarak antar-baris (baseline) template
   var FS = 12;                          // font body
@@ -63,8 +63,10 @@
     function row(label, val) {
       doc.text(label, ML, y);
       doc.text(':', 185, y);
-      doc.text(val || '', 205, y);
-      y += LG;
+      // wrap nilai panjang agar tidak terpotong di tepi kanan (nilai mulai x=205, kanan=530)
+      var lines = doc.splitTextToSize(String(val || ''), 530 - 205);
+      doc.text(lines, 205, y);
+      y += LG * Math.max(1, lines.length);
     }
     row('Nama', model.nama);
     row('Kelas', model.kelas);
@@ -81,6 +83,10 @@
     y += 14;
 
     // ============ TANDA TANGAN ============
+    // Jaga: blok ttd (termasuk nama penanda tangan) tidak boleh lepas dari halaman.
+    // Kalau body terlalu panjang, pindahkan seluruh blok ttd ke halaman baru.
+    var sigH = LG * 7 + 6;
+    if (y + sigH > PH - 24) { doc.addPage(); y = 60; }
     // tanggal: kanan, italic
     doc.setFont('times', 'italic');
     doc.text((model.tempatSurat || '') + ', ' + (model.tglSuratFmt || ''), 530, y, { align: 'right' });
