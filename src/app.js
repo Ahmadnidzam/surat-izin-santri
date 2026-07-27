@@ -4,8 +4,9 @@
   function $(id) { return document.getElementById(id); }
 
   var FIELDS = ['nama', 'kelas', 'asalSekolah', 'lamaHari', 'tglMulai',
-    'tglSelesai', 'detailAlasan', 'tempatSurat', 'tglSurat'];
+    'tglSelesai', 'detailAlasan', 'tglSurat'];
   var REQUIRED = FIELDS; // semua field wajib
+  var TEMPAT = 'Bogor';  // tempat surat selalu Bogor (input dihilangkan)
 
   var lastUrl = null;
   var timer = null;
@@ -46,8 +47,9 @@
   }
 
   function buildDoc() {
-    var model = S.buildModel(readForm());
-    return window.SuratPDF.generate(model, { kop: window.SURAT_KOP });
+    var f = readForm();
+    f.tempatSurat = TEMPAT; // selalu Bogor
+    return window.SuratPDF.generate(S.buildModel(f), { kop: window.SURAT_KOP });
   }
 
   // Preview = PDF asli (WYSIWYG). Render ke iframe via blob URL.
@@ -77,7 +79,6 @@
     $('tglMulai').value = today();
     $('tglSelesai').value = today();
     $('tglSurat').value = today();
-    $('tempatSurat').value = 'Bogor';
   }
 
   function safeName(v) {
